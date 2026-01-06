@@ -3,12 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Terminal, Code2, Cpu, Mail } from "lucide-react";
+import { Terminal, Code2, Briefcase, Cpu, Mail } from "lucide-react";
 import clsx from "clsx";
 
 const navItems = [
     { name: "Home", href: "/", icon: Terminal },
     { name: "Skills", href: "#skills", icon: Code2 },
+    { name: "Experience", href: "#experience", icon: Briefcase },
     { name: "Projects", href: "#projects", icon: Cpu },
     { name: "Contact", href: "#contact", icon: Mail },
 ];

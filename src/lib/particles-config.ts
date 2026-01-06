@@ -1,3 +1,5 @@
+// Detect mobile for responsive particle count
+const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
 const particlesConfig = {
     autoPlay: true,
@@ -21,16 +23,30 @@ const particlesConfig = {
             },
             onHover: {
                 enable: true,
-                mode: "grab",
+                mode: ["grab", "attract"], // Combined modes for magnetic effect
+                parallax: {
+                    enable: true,
+                    force: 20,
+                    smooth: 50,
+                },
             },
-            resize: true,
+            resize: { enable: true },
         },
         modes: {
             grab: {
-                distance: 140,
+                distance: 180,
                 links: {
-                    opacity: 1,
+                    opacity: 0.8,
+                    color: "#34d399", // Emerald glow on grab
                 },
+            },
+            attract: {
+                distance: 200,
+                duration: 0.4,
+                easing: "ease-out-quad",
+                factor: 3,
+                maxSpeed: 50,
+                speed: 1,
             },
             push: {
                 quantity: 4,
@@ -61,9 +77,9 @@ const particlesConfig = {
         number: {
             density: {
                 enable: true,
-                area: 800,
+                area: isMobile ? 600 : 800,
             },
-            value: 80, // Number of nodes
+            value: isMobile ? 30 : 80, // Reduced particles on mobile for performance
         },
         opacity: {
             value: 0.5,

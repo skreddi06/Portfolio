@@ -1,45 +1,104 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Send } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Send, Copy, Check } from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
     const form = useRef<HTMLFormElement>(null);
     const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+    const [copied, setCopied] = useState(false);
 
     const sendEmail = (e: React.FormEvent) => {
         e.preventDefault();
         setStatus("sending");
 
-        // Replace with your actual EmailJS IDs
-        // emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form.current, 'YOUR_PUBLIC_KEY')
-
-        // Simulate generic success for demo purposes if keys aren't set
-        // const serviceId = "service_id_placeholder"; 
-        // const templateId = "template_id_placeholder";
-        // const publicKey = "public_key_placeholder";
-
         if (form.current) {
-            // Attempt sending (will likely fail with placeholders, so we mock success for the UI demo)
-            // In production, uncomment the real call and handle errors properly.
-            // For this portfolio demo, we'll simulate a network request.
-            setTimeout(() => {
-                setStatus("success");
-                if (form.current) form.current.reset();
-                setTimeout(() => setStatus("idle"), 3000);
-            }, 2000);
+            emailjs.sendForm(
+                process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "",
+                process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "",
+                form.current,
+                process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ""
+            ).then(
+                () => {
+                    setStatus("success");
+                    if (form.current) form.current.reset();
+                    setTimeout(() => setStatus("idle"), 3000);
+                },
+                (error) => {
+                    console.error("FAILED...", error);
+                    setStatus("error");
+                    setTimeout(() => setStatus("idle"), 3000);
+                }
+            );
+        }
+    };
+
+    const copyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText("skreddi06@gmail.com");
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch (err) {
+            console.error("Failed to copy:", err);
         }
     };
 
     return (
         <section id="contact" className="py-20 bg-[#0a0f1c] relative overflow-hidden">
             <div className="container mx-auto px-6 max-w-4xl">
-                <div className="mb-12">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="mb-12"
+                >
                     <h2 className="text-3xl font-mono font-bold text-white mb-2">Initiate Protocol</h2>
                     <div className="h-1 w-20 bg-primary"></div>
-                </div>
+                </motion.div>
 
-                <div className="bg-[#060912] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                {/* Quick Email Copy */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="mb-8"
+                >
+                    <button
+                        onClick={copyEmail}
+                        className="group flex items-center gap-3 text-2xl font-mono text-primary hover:text-emerald-300 transition-colors"
+                    >
+                        {copied ? (
+                            <Check className="w-6 h-6 text-emerald-400" />
+                        ) : (
+                            <Copy className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                        )}
+                        <span className="border-b-2 border-transparent group-hover:border-primary transition-colors">
+                            skreddi06@gmail.com
+                        </span>
+                        <AnimatePresence>
+                            {copied && (
+                                <motion.span
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: 10 }}
+                                    className="text-sm text-emerald-400 font-mono"
+                                >
+                                    Copied!
+                                </motion.span>
+                            )}
+                        </AnimatePresence>
+                    </button>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.1 }}
+                    className="animated-border bg-[#060912] border border-white/10 rounded-2xl overflow-hidden shadow-2xl"
+                >
                     {/* Terminal Header */}
                     <div className="bg-white/5 px-4 py-2 border-b border-white/5 flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full bg-red-500/50"></div>
@@ -85,9 +144,11 @@ export default function Contact() {
                                 />
                             </div>
 
-                            <button
+                            <motion.button
                                 type="submit"
                                 disabled={status === "sending"}
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
                                 className="group relative inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 rounded transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {status === "sending" ? (
@@ -100,11 +161,26 @@ export default function Contact() {
                                         <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                     </>
                                 )}
-                            </button>
+                            </motion.button>
                         </form>
                     </div>
-                </div>
+                </motion.div>
             </div>
+
+            {/* Toast Notification */}
+            <AnimatePresence>
+                {copied && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 50 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 50 }}
+                        className="fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-3 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-lg font-mono text-sm backdrop-blur-sm z-50"
+                    >
+                        ✓ Email copied to clipboard
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     );
 }
+
