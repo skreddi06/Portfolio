@@ -106,7 +106,7 @@ export default function Hero() {
 
                     <h1 className="text-5xl md:text-7xl font-bold font-sans tracking-tight">
 
-                        <span className="text-gray-500"> Sai Kiran Reddy Gorla</span>
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400"> Sai Kiran Reddy Gorla</span>
                     </h1>
 
                     <div className="h-8 font-mono text-xl text-gray-400">
@@ -121,9 +121,9 @@ export default function Hero() {
                         Specializing in Agentic AI & MLOps. Transforming ambiguous research into production-grade systems.
                     </p>
 
-                    <div className="flex flex-col gap-1">
-                        <span className="text-xs font-mono text-gray-500 uppercase tracking-widest">Impact</span>
-                        <div className="text-4xl font-bold text-primary glow-text">
+                    <div className="flex flex-col gap-1 p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md w-fit shadow-2xl shadow-emerald-500/10 transition-transform hover:scale-[1.02]">
+                        <span className="text-xs font-mono text-gray-400 uppercase tracking-widest">Career Impact</span>
+                        <div className="text-4xl font-bold text-emerald-400 drop-shadow-[0_0_15px_rgba(52,211,153,0.4)]">
                             $2B+ Value Unlocked
                         </div>
                     </div>

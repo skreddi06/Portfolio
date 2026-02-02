@@ -24,20 +24,29 @@ export default function ChatWidget() {
         if (!input.trim()) return;
 
         // Add user message
-        setMessages((prev) => [...prev, { sender: "user", text: input }]);
-        // const userInput = input; // Removed unused variable
+        const userText = input;
+        setMessages((prev) => [...prev, { sender: "user", text: userText }]);
         setInput("");
 
-        // Simulate Bot Response
+        // Smart Router Logic (Client-Side "Brain")
         setTimeout(() => {
-            setMessages((prev) => [
-                ...prev,
-                {
-                    sender: "bot",
-                    text: "I am currently running in 'Static Mode' while Kiran connects my backend. I can tell you that he unlocked $2B+ value at Amazon using Agentic AI. Check out the Case Studies section!"
-                }
-            ]);
-        }, 1000);
+            let response = "I'm not sure about that. Try asking about 'Experience', 'Projects', or 'Contact'.";
+            const lowerInput = userText.toLowerCase();
+
+            if (lowerInput.includes("hello") || lowerInput.includes("hi")) {
+                response = "Hi there! I'm Kiran's portfolio assistant. Ask me about his 'Amazon work', 'Tech Stack', or 'Availability'.";
+            } else if (lowerInput.includes("amazon") || lowerInput.includes("work") || lowerInput.includes("experience")) {
+                response = "At Amazon, Kiran optimized LLM inference reducing latency by 35% and built a Multi-Agent system for safety audits. That's a $2B+ impact area.";
+            } else if (lowerInput.includes("contact") || lowerInput.includes("email") || lowerInput.includes("hire")) {
+                response = "You can reach Kiran at skreddi06@gmail.com. Or just scroll to the bottom to use the terminal form!";
+            } else if (lowerInput.includes("stack") || lowerInput.includes("tech") || lowerInput.includes("skill")) {
+                response = "Kiran is heavy on: Python, PyTorch, AWS (Bedrock/SageMaker), LangGraph, and Next.js for the frontend.";
+            } else if (lowerInput.includes("agent") || lowerInput.includes("rag")) {
+                response = "Agentic AI is his specialty. He uses LangGraph for orchestration and builds RAG systems that actually reason, not just retrieve.";
+            }
+
+            setMessages((prev) => [...prev, { sender: "bot", text: response }]);
+        }, 600);
     };
 
     return (
